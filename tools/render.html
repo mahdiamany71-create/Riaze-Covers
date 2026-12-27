@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#000}
+  canvas{display:block;width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../scene.js"></script>
+<script>
+  AD.init(document.getElementById('c'), '../assets/profile-150.jpg')
+    .then(function () { window.AD_READY = true; })
+    .catch(function (e) { window.AD_ERROR = String(e); });
+</script>
+</body>
+</html>

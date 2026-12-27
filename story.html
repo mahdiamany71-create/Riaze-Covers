@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوری ثبت‌نام کلاس خصوصی — teacher_riaze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:#0b0b10;color:#e9e9f2;padding:18px 16px 50px;
+  font-family:'Vazirmatn',system-ui,'Geeza Pro',Tahoma,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.stage{max-width:420px;margin:0 auto;text-align:center}
+h1{font-size:16px;margin:0 0 6px;font-weight:900}
+.hint{font-size:12.5px;line-height:1.9;color:#a9a9c0;margin:0 0 14px}
+#out{
+  width:100%;display:block;border-radius:16px;
+  box-shadow:0 14px 36px rgba(0,0,0,.55);
+  -webkit-touch-callout:default;user-select:auto;
+  background:#1b1147;min-height:300px;
+}
+.actions{margin-top:16px;display:none}
+.dl{
+  display:inline-block;text-decoration:none;font-weight:800;font-size:14px;
+  background:#FFD23F;color:#160d38;padding:13px 26px;border-radius:999px;
+}
+.loading{font-size:12px;color:#7e7e9c;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="stage">
+  <h1>استوری ثبت‌نام کلاس خصوصی</h1>
+  <p class="hint">تصویر ۱۰۸۰×۱۹۲۰ آماده می‌شود؛ برای ذخیره در گالری، انگشتت را روی تصویر نگه دار و «Save to Photos» را بزن.</p>
+  <img id="out" alt="استوری ثبت‌نام کلاس خصوصی آنلاین">
+  <div class="actions" id="actions">
+    <a class="dl" id="dl" download="story-riaze.png">ذخیره PNG</a>
+  </div>
+</div>
+
+<script>
+(async function(){
+  var W = 1080, H = 1920, CX = W / 2;
+  var FONT = "'Vazirmatn','Geeza Pro',system-ui,Tahoma,sans-serif";
+
+  var cvs = document.createElement('canvas');
+  cvs.width = W; cvs.height = H;
+  var g = cvs.getContext('2d');
+  g.direction = 'rtl';
+  g.textBaseline = 'middle';
+
+  function rr(x0, y0, w, h, r) {
+    r = Math.min(r, h / 2, w / 2);
+    g.beginPath();
+    g.moveTo(x0 + r, y0);
+    g.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+    g.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+    g.arcTo(x0, y0 + h, x0, y0, r);
+    g.arcTo(x0, y0, x0 + w, y0, r);
+    g.closePath();
+  }
+
+  function fit(text, maxW, size, weight, min) {
+    var s = size; min = min || 20;
+    while (s > min) {
+      g.font = weight + ' ' + s + 'px ' + FONT;
+      if (g.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+
+  // ---------- fonts ----------
+  try {
+    await document.fonts.load('900 60px Vazirmatn', 'سلام');
+    await document.fonts.load('800 60px Vazirmatn', 'سلام');
+    await document.fonts.load('700 60px Vazirmatn', 'سلام');
+    await document.fonts.ready;
+  } catch (e) {}
+
+  // ---------- photo ----------
+  var img = new Image();
+  img.src = 'assets/profile-150.jpg';
+  await new Promise(function(res){
+    if (img.complete) return res();
+    img.onload = res; img.onerror = res;
+    setTimeout(res, 2500);
+  });
+
+  // ---------- background ----------
+  g.fillStyle = '#140c3c';
+  g.fillRect(0, 0, W, H);
+
+  if (img.naturalWidth) {
+    // بلور پرتره: کوچک‌کردن تصویر و بزرگ‌نمایی دوباره
+    var bw = 64, bh = 64;
+    var b = document.createElement('canvas');
+    b.width = bw; b.height = bh;
+    var bx = b.getContext('2d');
+    bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = 'high';
+    bx.drawImage(img, 0, 0, bw, bh);
+
+    var s = Math.max(W / bw, H / bh);
+    var dw = bw * s, dh = bh * s;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(b, (W - dw) / 2, (H - dh) / 2 - 120, dw, dh);
+  }
+
+  // پرده‌ی تیره + گرادیان برند
+  var scrim = g.createLinearGradient(0, 0, 0, H);
+  scrim.addColorStop(0,   'rgba(9,6,28,.66)');
+  scrim.addColorStop(0.30,'rgba(14,9,44,.70)');
+  scrim.addColorStop(0.47,'rgba(20,12,62,.92)');
+  scrim.addColorStop(0.58,'#1b1147');
+  scrim.addColorStop(1,   '#120a33');
+  g.fillStyle = scrim;
+  g.fillRect(0, 0, W, H);
+
+  // شبکه‌ی محو
+  g.save();
+  g.globalAlpha = .055; g.strokeStyle = '#ffffff'; g.lineWidth = 2;
+  for (var i = 1; i < 12; i++) { g.beginPath(); g.moveTo(0, i * 160); g.lineTo(W, i * 160); g.stroke(); }
+  for (var j = 1; j < 7; j++)  { g.beginPath(); g.moveTo(j * 160, 0); g.lineTo(j * 160, H); g.stroke(); }
+  g.restore();
+
+  // نمادهای ریاضی محو
+  g.save();
+  g.globalAlpha = .10; g.fillStyle = '#ffffff'; g.textAlign = 'center';
+  g.font = '700 210px Georgia, serif';
+  g.fillText('√', 120, 300);
+  g.fillText('∑', 110, 1520);
+  g.font = '700 170px Georgia, serif';
+  g.fillText('π', 965, 1800);
+  g.fillText('∞', 950, 130);
+  g.restore();
+
+  // ---------- ۱) پیل برند ----------
+  var brand = 'آموزش تخصصی ریاضی';
+  g.save();
+  g.font = '800 44px ' + FONT;
+  var bwid = g.measureText(brand).width + 100, bhg = 92;
+  g.fillStyle = 'rgba(255,255,255,.14)';
+  g.strokeStyle = 'rgba(255,255,255,.34)'; g.lineWidth = 3;
+  rr(CX - bwid / 2, 210 - bhg / 2, bwid, bhg, bhg / 2);
+  g.fill(); g.stroke();
+  g.fillStyle = '#ffffff'; g.textAlign = 'center';
+  g.fillText(brand, CX, 214);
+  g.restore();
+
+  // ---------- ۲) تیتر ----------
+  var l1 = 'ثبت‌نام کلاس', l2 = 'خصوصی آنلاین';
+  var hs = Math.min(fit(l1, 900, 118, 900), fit(l2, 900, 118, 900));
+  g.save();
+  g.textAlign = 'center';
+  g.font = '900 ' + hs + 'px ' + FONT;
+  g.shadowColor = 'rgba(6,3,24,.70)'; g.shadowBlur = 34; g.shadowOffsetY = 12;
+  g.fillStyle = '#ffffff';
+  g.fillText(l1, CX, 430);
+  g.fillStyle = '#FFD23F';
+  g.fillText(l2, CX, 430 + hs * 1.16);
+  g.restore();
+
+  // ---------- ۳) نوار زرد ----------
+  var ban = 'حل نمونه سؤال‌های قطعی امتحان دی‌ماه';
+  var bs = fit(ban, 880, 62, 800);
+  g.save();
+  g.font = '800 ' + bs + 'px ' + FONT;
+  var banW = g.measureText(ban).width + 96, banH = bs * 1.9;
+  g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 26; g.shadowOffsetY = 10;
+  g.fillStyle = '#FFD23F';
+  rr(CX - banW / 2, 710 - banH / 2, banW, banH, banH / 2);
+  g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = '#170e3a'; g.textAlign = 'center';
+  g.fillText(ban, CX, 714);
+  g.restore();
+
+  // ---------- ۴) پایه‌ها ----------
+  var chips = ['پایه هفتم', 'پایه هشتم', 'پایه نهم'];
+  g.save();
+  g.font = '700 44px ' + FONT;
+  var chH = 92, gap = 26, padX = 46;
+  var widths = chips.map(function(t){ return g.measureText(t).width + padX * 2; });
+  var total = widths.reduce(function(a, c){ return a + c; }, 0) + gap * (chips.length - 1);
+  var edge = CX + total / 2;
+  chips.forEach(function(t, k){
+    var w = widths[k], top = 850 - chH / 2, left = edge - w;
+    g.fillStyle = 'rgba(255,255,255,.13)';
+    g.strokeStyle = 'rgba(255,255,255,.36)'; g.lineWidth = 3;
+    rr(left, top, w, chH, chH / 2); g.fill(); g.stroke();
+    g.fillStyle = '#ffffff'; g.textAlign = 'center';
+    g.fillText(t, left + w / 2, 854);
+    edge = left - gap;
+  });
+  g.restore();
+
+  // ---------- ۵) کارت ویژگی‌ها ----------
+  var rows = [
+    'یک جلسه مجازی فشرده',
+    'تدریس آنلاین (مجازی)',
+    'حل تمامی نمونه سؤال‌های ممکن',
+    'ظرفیت محدود'
+  ];
+  g.save();
+  g.fillStyle = 'rgba(8,6,26,.55)';
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 3;
+  rr(90, 925, 900, 420, 56); g.fill(); g.stroke();
+
+  rows.forEach(function(t, k){
+    var cy = 1000 + k * 90;
+    // دایره‌ی تیک
+    g.beginPath(); g.arc(908, cy, 30, 0, Math.PI * 2);
+    g.fillStyle = (k === 3) ? '#FF7A59' : '#FFD23F'; g.fill();
+    g.save();
+    g.strokeStyle = '#1a1040'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(894, cy + 1); g.lineTo(905, cy + 12); g.lineTo(923, cy - 12);
+    g.stroke(); g.restore();
+    // متن
+    var rs = fit(t, 660, 47, 700, 26);
+    g.font = '700 ' + rs + 'px ' + FONT;
+    g.fillStyle = (k === 3) ? '#FF9C7E' : '#ffffff'; g.textAlign = 'right';
+    g.fillText(t, 850, cy + 2);
+  });
+  g.restore();
+
+  // ---------- ۶) کارت ثبت‌نام ----------
+  g.save();
+  var glow = g.createRadialGradient(CX, 1500, 40, CX, 1500, 620);
+  glow.addColorStop(0, 'rgba(255,210,63,.22)');
+  glow.addColorStop(1, 'rgba(255,210,63,0)');
+  g.fillStyle = glow; g.fillRect(0, 1250, W, 520);
+  g.restore();
+
+  g.save();
+  g.fillStyle = '#FFD23F';
+  g.shadowColor = 'rgba(0,0,0,.40)'; g.shadowBlur = 36; g.shadowOffsetY = 14;
+  rr(70, 1370, 940, 290, 62); g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = '#170e3a'; g.textAlign = 'center';
+
+  var cta1 = 'ثبت‌نام از دایرکت پیج \u200E@teacher_riaze';
+  var c1s = fit(cta1, 820, 47, 800, 28);
+  g.font = '800 ' + c1s + 'px ' + FONT;
+  g.fillText(cta1, CX, 1432);
+
+  g.font = '700 36px ' + FONT;
+  g.fillStyle = 'rgba(23,14,58,.75)';
+  g.fillText('یا تماس با شماره', CX, 1497);
+
+  g.fillStyle = '#170e3a';
+  g.font = '900 92px ' + FONT;
+  g.fillText('۰۹۱۰۳۹۸۵۸۴۰', CX, 1588);
+  g.restore();
+
+  // ---------- ۷) امضای پایین ----------
+  g.save();
+  g.textAlign = 'center';
+  g.fillStyle = 'rgba(255,255,255,.62)';
+  g.font = '700 34px ' + FONT;
+  g.fillText('ریاضی و فیزیک • ابتدایی تا کنکور', CX, 1730);
+  g.restore();
+
+  // ---------- خروجی ----------
+  var url = cvs.toDataURL('image/png');
+  var out = document.getElementById('out');
+  out.src = url;
+  out.removeAttribute('width');
+  var dl = document.getElementById('dl');
+  dl.href = url;
+  document.getElementById('actions').style.display = 'block';
+})();
+</script>
+</body>
+</html>
