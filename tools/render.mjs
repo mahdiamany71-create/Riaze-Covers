@@ -69,3 +69,15 @@ execFileSync('ffmpeg', [
 ], { stdio: 'inherit' });
 
 console.log('done: ad.mp4');
+
+// دو فریم نمونه برای بررسی و پیش‌نمایش
+const pick = (sec, name) => {
+  const idx = Math.min(TOTAL - 1, Math.round(sec * FPS));
+  fs.copyFileSync(
+    path.join(framesDir, `f-${String(idx).padStart(4, '0')}.jpg`),
+    path.join(root, name)
+  );
+};
+pick(1.6, 'poster-hook.jpg');
+pick(15.0, 'poster-cta.jpg');
+console.log('done: posters');
