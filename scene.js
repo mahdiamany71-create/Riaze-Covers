@@ -269,11 +269,16 @@ window.AD = (function () {
       var s = Math.max(W / 64, H / 64), dw = 64 * s, dh = 64 * s;
       bx.imageSmoothingQuality = 'high';
       bx.drawImage(b, (W - dw) / 2, (H - dh) / 2 - 120, dw, dh);
+      // یکدست‌کردن رنگ عکس با تهرنگ برند
+      bx.globalCompositeOperation = 'multiply';
+      bx.fillStyle = '#7a6ac8';
+      bx.fillRect(0, 0, W, H);
+      bx.globalCompositeOperation = 'source-over';
     }
     var sc = bx.createLinearGradient(0, 0, 0, H);
-    sc.addColorStop(0, 'rgba(9,6,28,.66)');
-    sc.addColorStop(0.30, 'rgba(14,9,44,.74)');
-    sc.addColorStop(0.48, 'rgba(20,12,62,.95)');
+    sc.addColorStop(0, 'rgba(9,6,28,.50)');
+    sc.addColorStop(0.30, 'rgba(14,9,44,.62)');
+    sc.addColorStop(0.48, 'rgba(20,12,62,.94)');
     sc.addColorStop(0.60, '#1b1147');
     sc.addColorStop(1, '#120a33');
     bx.fillStyle = sc; bx.fillRect(0, 0, W, H);
