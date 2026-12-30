@@ -120,7 +120,10 @@ window.REEL = (function () {
   }
 
   function brandPill(alpha) {
-    pill(CX, 190, 'آموزش تخصصی ریاضی', 42, 800, C.ink, C.white, C.line, alpha, 1);
+    pill(CX, 230, 'آموزش تخصصی ریاضی', 42, 800, C.ink, C.white, C.line, alpha, 1);
+  }
+  function handlePill(alpha) {
+    pill(CX, 1730, '\u200E@teacher_riaze', 46, 800, C.sub, C.white, C.line, alpha, 1);
   }
 
   // ---------- صحنه ۱: قلاب ----------
@@ -350,12 +353,16 @@ window.REEL = (function () {
   function render(t) {
     drawBg();
     brandPill(ea(t, .3, .45));
+    handlePill(ea(t, .5, .5));
 
+    g.save();
+    g.translate(0, 70);
     if (t < 4.25) s1(t);
     else if (t < 10.2) s2(t);
     else if (t < 20.0) s3(t);
     else if (t < 23.4) s4(t);
     else s5(t);
+    g.restore();
   }
 
   // ---------- کاور ----------
