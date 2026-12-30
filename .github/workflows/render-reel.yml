@@ -1,0 +1,48 @@
+name: Render math reel
+
+on:
+  push:
+    paths:
+      - 'reel-scene.js'
+      - 'tools/reel.html'
+      - 'tools/render-reel.mjs'
+      - '.github/workflows/render-reel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install puppeteer
+        run: npm i --no-save puppeteer@23
+
+      - name: Render frames, mp4 and cover
+        run: node tools/render-reel.mjs
+
+      - name: Upload mp4 as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: riaze-reel
+          path: |
+            reel.mp4
+            reel-cover.png
+
+      - name: Commit outputs back to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reel.mp4 reel-cover.png reel-poster-1.jpg reel-poster-2.jpg
+          git diff --cached --quiet || git commit -m "Render math reel"
+          git push

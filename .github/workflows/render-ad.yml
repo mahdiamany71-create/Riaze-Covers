@@ -5,8 +5,9 @@ on:
     paths:
       - 'scene.js'
       - 'index.html'
-      - 'assets/**'
-      - 'tools/**'
+      - 'assets/profile-150.jpg'
+      - 'tools/render.html'
+      - 'tools/render.mjs'
       - '.github/workflows/render-ad.yml'
   workflow_dispatch:
 
